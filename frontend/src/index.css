@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --navy: #0f172a;
+  --background: #f8fafc;
+  --white: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --light-blue: #e8f0fe;
+  --light-green: #e8f5ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@layer base {
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+button,
+a,
+input {
+  transition: all 0.2s ease;
+}
+
+:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ===================================
+   GLOBAL COLOUR CONTRAST SYSTEM
+   =================================== */
+
+@layer components {
+  .surface-dark {
+    background-color: #0f172a;
+    color: #ffffff;
+  }
+
+  .surface-light {
+    background-color: #ffffff;
+    color: #1e293b;
+  }
+
+  .btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  .btn-dark {
+    background-color: #0f172a;
+    color: #ffffff;
+  }
+
+  .btn-dark:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+  }
+
+  .btn-light {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+  }
+
+  .btn-light:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+
+  .btn-success {
+    background-color: #047857;
+    color: #ffffff;
+  }
+
+  .btn-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+  }
+
+  .btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: #1d4ed8;
+    border: 1px solid #2563eb;
+  }
+}
