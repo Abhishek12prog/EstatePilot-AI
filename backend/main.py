@@ -147,12 +147,27 @@ def database_status():
 
         }
 
-    except Exception:
+    except Exception as e:
 
-        raise HTTPException(
-            status_code=503,
-            detail="Database initialization failed"
-        )
+    print(
+        f"Database initialization error: {type(e).__name__}",
+        flush=True
+    )
+
+    print(
+        f"SUPABASE_URL configured: {bool(settings.SUPABASE_URL)}",
+        flush=True
+    )
+
+    print(
+        f"SUPABASE_PUBLISHABLE_KEY configured: {bool(settings.SUPABASE_PUBLISHABLE_KEY)}",
+        flush=True
+    )
+
+    raise HTTPException(
+        status_code=503,
+        detail="Database initialization failed"
+    )
 
 
 # AI integration status
